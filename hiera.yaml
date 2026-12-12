@@ -5,7 +5,7 @@ defaults:
     data_hash: yaml_data
 hierachy:
     - name: "Node-specific data"
-      path: "/nodes/%{trusted.certname}.yaml
+      path: "/nodes/%{trusted.certname}.yaml"
     
     - name: "Environment specific data"
       path: "environments/%{environment}.yaml"
