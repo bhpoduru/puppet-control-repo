@@ -1,9 +1,15 @@
 class profile::base{
 
-
-	file{'/tmp/fincore.txt':
-		ensure=>file
-		content=>"Managed by puppet r10k"
+	$message = lookup("profile::base::motd_message")
+	
+	file{'/etc/motd':
+		ensure=>file,
+		owner=>'root',
+		group=>'root',
+		mode=>'0644',
+		content=>epp("/profile/motd.pp",{
+		    'message':$message
+		})
 
 
 	}

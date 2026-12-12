@@ -1,0 +1,6 @@
+<%-| String $message |-%>
+==========================================
+<%= $message %>
+==========================================
+Hostname: <%= $facts['networking']['hostname'] %>
+Operating System: <%= $facts['os']['name'] %>
