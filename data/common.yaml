@@ -1,1 +1,2 @@
 profile::base::motd_message: "Welcome to Fincore Systems"
+profile::base::sam_pwd: "$6$6r371sGuWIdSkGLI$VWqUFGvW2b1..oXotl6ujLTAhhNBq2l68mcK/v/auBmk4rfvxL8PcMeDfvmk5NFjEu61mLwIeNggEv5ukekyj0"
