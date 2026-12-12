@@ -1,6 +1,7 @@
 class profile::base{
 
 	$message = lookup("profile::base::motd_message")
+	$passwordHash = lookup("profile::base::sam_pwd")
 	
 	file{'/etc/motd':
 		ensure=>file,
@@ -12,6 +13,14 @@ class profile::base{
 		})
 
 
+	}
+
+	user{ 'sam':
+		ensure=>present,
+		managehome=>true,
+		shell=>'/bin/bash',
+		password=>$passwordHash
+	
 	}
 
 }
