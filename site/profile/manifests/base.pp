@@ -7,7 +7,7 @@ class profile::base{
 		owner=>'root',
 		group=>'root',
 		mode=>'0644',
-		content=>epp("/profile/motd.epp",{
+		content=>epp("profile/motd.epp",{
 		    'message'=>$message
 		})
 
