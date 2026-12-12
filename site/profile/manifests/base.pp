@@ -47,7 +47,7 @@ class profile::base{
 		mode=>'0755'	
 	}
 
-	file{ '/etc/ssh/ssh_config.d/00-fincore.conf':
+	file{ '/etc/ssh/sshd_config.d/00-fincore.conf':
 		ensure=>file,
 		owner=>'root',
 		group=>'root',
