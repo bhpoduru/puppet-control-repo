@@ -8,7 +8,7 @@ class profile::base{
 		group=>'root',
 		mode=>'0644',
 		content=>epp("/profile/motd.pp",{
-		    'message':$message
+		    'message'=>$message
 		})
 
 
