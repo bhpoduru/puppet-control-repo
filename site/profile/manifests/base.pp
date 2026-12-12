@@ -47,6 +47,20 @@ class profile::base{
 		mode=>'0755'	
 	}
 
+	file{ '/etc/ssh/ssh_config.d/00-fincore.conf':
+		ensure=>file,
+		owner=>'root',
+		group=>'root',
+		mode=>'0644',
+		content=>@(CONFIG),
+		PermitRootLogin no
+		PasswordAuthentication yes
+		X11Forwarding no
+		CONFIG
+		require=> Package['openssh-server']
+	
+	}
+
 	service{ $ssh_service:
 		ensure=>running,
 		enable=>true,
@@ -56,5 +70,7 @@ class profile::base{
 		]
 	
 	}
+
+	
 
 }
