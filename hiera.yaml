@@ -1,0 +1,19 @@
+---
+version: 5
+defaults:
+    datadir: data
+    data_hash: yaml_data
+hierachy:
+    - name: "Node-specific data"
+      path: "/nodes/%{trusted.certname}.yaml
+    
+    - name: "Environment specific data"
+      path: "environments/%{environment}.yaml"
+      
+    - name: "OS-specific data"
+      path: "os/%{facts.os.family}.yaml"
+      
+    - name: "Common data"
+      path: "common.yaml"
+      
+  
