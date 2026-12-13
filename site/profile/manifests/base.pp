@@ -101,7 +101,7 @@ class profile::base{
 
 	firewall{ '999 Deny other ports':
 	 	chain => 'input',
-		action => 'drop'
+		jump => 'drop'
 	
 	}
 
