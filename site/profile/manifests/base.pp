@@ -6,6 +6,8 @@ class profile::base{
 	$ntp_package = lookup("profile::base::ntp_package")
 	$ntp_service = lookup("profile::base::ntp_service")
 	$ntp_config = lookup("profile::base::ntp_config")	
+	$firewall_package = lookup("profile::base::firewall_package")
+	$firewall_service = lookup("profile::base::firewall_service")
 
 	package{'openssh-server':
 		ensure => installed
