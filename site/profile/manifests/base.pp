@@ -6,6 +6,8 @@ class profile::base{
 	$ntp_package = lookup("profile::base::ntp_package")
 	$ntp_service = lookup("profile::base::ntp_service")
 	$ntp_config = lookup("profile::base::ntp_config")	
+	$firewall_package = lookup("profile::base::firewall_package")
+	$firewall_service = lookup("profile::base::firewall_service")
 
 
 	package{'openssh-server':
@@ -90,25 +92,7 @@ class profile::base{
 	}
 
 
-
-	firewall{ '100 allow SSH':
-		proto => 'tcp',
-		dport => 22,
-		jump => 'accept'	
-	}
-
-	firewall{ '101 allow puppetserver':
-		proto => 'tcp',
-		dport => 8140,
-		jump => 'accept'	
-	}
-
-	firewall{ '999 Deny other ports':
-	 	chain => 'input',
-		jump => 'drop'
 	
-	}
-
 	
 
 }
