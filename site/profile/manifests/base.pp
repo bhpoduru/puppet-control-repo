@@ -127,7 +127,7 @@ class profile::base{
 				ensure=> running,
 				enable=> true,
 				start => '/usr/sbin/firewalld --nofork --nopid',
-				hasstatus => false
+				hasstatus => false,
 				status => '/usr/bin/pgrep -f "/usr/sbin/firewalld"',
 				require => Package[$firewall_package]	
 			}
