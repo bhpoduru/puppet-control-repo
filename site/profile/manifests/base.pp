@@ -83,7 +83,7 @@ class profile::base{
 		|CONFIG 
 		require => Package[$ntp_package]	
 	}
-
+    if $ntp_service == 
 	service{ $ntp_service:
 		ensure=> running,
 		enable=> true,
@@ -96,12 +96,26 @@ class profile::base{
 		ensure=>installed
 	}
 
-	service{$firewall_service:
-		ensure=> running,
-		enable=> true,
-		require => Package[$firewall_package]	
-	}
+  if $firewall_service == 'firewalld'{
+      service{$firewall_service:
+				ensure=> running,
+				enable=> true,
+				start => '/usr/sbin/firewalld --nofork --nopid',
+				hasstatus => false
+				status => '/usr/bin/pgrep -f "/usr/sbin/firewalld"'
+				require => Package[$firewall_package]	
+			}
 
+  
+  } else {
+		  service{$firewall_service:
+				ensure=> running,
+				enable=> true,
+				require => Package[$firewall_package]	
+			}
+
+  }
+	
 
     if $firewall_package == 'ufw' {
 			$ports_allowed.each |$port|{
