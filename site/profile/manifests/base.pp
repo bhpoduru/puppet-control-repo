@@ -3,18 +3,7 @@ class profile::base{
 	$message = lookup("profile::base::motd_message")
 	$passwordHash = lookup("profile::base::sam_pwd")
 
-	case $facts['os']['family']{
-		'Debian':{
-			$ssh_service = 'ssh'
-		}
-		'RedHat':{
-			$ssh_service='sshd'
-		}
-		default:{
-		 	fail("Unsupported OS family")
-		}
-
-	}
+	$ssh_service = lookup("profile::base::ssh_service",{'default_value'=>'sshd'})
 
 	package{'openssh-server':
 		ensure => installed
