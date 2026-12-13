@@ -100,7 +100,7 @@ class profile::base{
 	service{ $ntp_service:
 		ensure=> running,
 		enable=> true,
-		start => '/usr/sbin/chronyd -x -u chrony',
+		start => '/usr/sbin/chronyd -d -x -u chrony',
 		hasstatus => false,
 		status => '/usr/bin/pgrep -f "/usr/sbin/chronyd"',
 		require=> Package[$ntp_package],
