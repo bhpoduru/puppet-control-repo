@@ -133,11 +133,19 @@ class profile::base{
 	  package { 'dbus-daemon':
 	  	ensure=>installed	  
 	  }
+	  file{ '/run/dbus':
+	  	ensure => directory,
+		owner => 'dbus',
+		group => 'dbus',
+		mode => '0755',
+		require => Package['dbus-daemon']
+	  
+	  }
   	  exec { 'start dbus-deamon':
 	  	command => '/usr/bin/dbus-daemon --system --fork',
 		unless => '/usr/bin/pgrep -f "/usr/bin/dbus-daemon"',
 		before => Service['firewalld'],
-		require => Package['dbus-daemon']
+		require => File['/run/dbus']
 	  
 	  }
       service{$firewall_service:
