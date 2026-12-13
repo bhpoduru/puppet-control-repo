@@ -61,7 +61,7 @@ class profile::base{
 				enable=>true,
 				start => '/usr/sbin/sshd',
 				hasstatus => false,
-				status => '/usr/bin/pgrep -f "/usr/sbin/sshd"'
+				status => '/usr/bin/pgrep -f "/usr/sbin/sshd"',
 				require=> [
 				 	Package['openssh-server'],
 					File['/run/sshd']
