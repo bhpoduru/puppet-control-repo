@@ -56,6 +56,7 @@ class profile::base{
 		require=> Package['openssh-server']	
 	}
     if $ssh_service == 'sshd'{
+	
 		exec { 'generate ssh host keys':
 			command =>  '/usr/bin/ssh-keygen -A',
 			creates => '/etc/ssh/ssh_host_rsa_key',
@@ -128,10 +129,15 @@ class profile::base{
 	}
 
   if $firewall_service == 'firewalld'{
+
+	  package { 'dbus-daemon':
+	  	ensure=>installed	  
+	  }
   	  exec { 'start dbus-deamon':
 	  	command => '/usr/bin/dbus-daemon --system --fork',
 		unless => '/usr/bin/pgrep -f "/usr/bin/dbus-daemon"',
-		before => Service['firewalld']
+		before => Service['firewalld'],
+		require => Package['dbus-daemon']
 	  
 	  }
       service{$firewall_service:
