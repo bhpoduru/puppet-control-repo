@@ -11,6 +11,10 @@ class profile::base{
 	package{'openssh-server':
 		ensure => installed
 	}
+
+	package{ 'iptables':
+		ensure => installed	
+	}
 	
 	file{'/etc/motd':
 		ensure=>file,
