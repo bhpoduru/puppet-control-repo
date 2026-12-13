@@ -128,6 +128,12 @@ class profile::base{
 	}
 
   if $firewall_service == 'firewalld'{
+  	  exec { 'start dbus-deamon':
+	  	command => '/usr/bin/dbus-daemon --system --fork',
+		unless => '/usr/bin/pgrep -f "/usr/bin/dbus-daemon"'
+		before => Service['firewalld']
+	  
+	  }
       service{$firewall_service:
 				ensure=> running,
 				enable=> true,
