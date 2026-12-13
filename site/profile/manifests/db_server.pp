@@ -4,7 +4,7 @@ class profile::db_server{
       proto => 'tcp',
       dport => 5432,
       source => '172.18.0.0/16',
-      action => 'accept'
+      jump => 'accept'
     }
   
 }
