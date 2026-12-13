@@ -1,1 +1,4 @@
-
+profile::dbserver::web_ips:
+  - '172.0.0.6'
+  - 
+  
