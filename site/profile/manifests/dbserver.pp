@@ -1,4 +1,4 @@
-class profile::dbserver{
+class profile::db_server{
    
     firewall{ '120 Allow PostgreSQL':
       proto => 'tcp',
