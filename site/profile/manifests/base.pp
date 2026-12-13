@@ -96,6 +96,24 @@ class profile::base{
 		require=> Package[$firewall_package]
 	}
 
+	firewall{ '100 allow SSH':
+		proto => 'tcp',
+		dport => 22,
+		action => 'accept'	
+	}
+
+	firewall{ '101 allow puppetserver':
+		proto => 'tcp',
+		dport => 8140,
+		action => 'accept'	
+	}
+
+	firewall{ '999 Deny other ports':
+	 	chain => 'input',
+		action => 'drop'
+	
+	}
+
 	
 
 }
