@@ -2,8 +2,10 @@ class profile::base{
 
 	$message = lookup("profile::base::motd_message")
 	$passwordHash = lookup("profile::base::sam_pwd")
-
 	$ssh_service = lookup("profile::base::ssh_service",{'default_value'=>'sshd'})
+	$chrony_package = lookup("profile::base::chrony_package")
+	$chrony_service = lookup("profile::base::chrony_service")
+	$chrony_config = lookup("profile::base::chrony_config")	
 
 	package{'openssh-server':
 		ensure => installed
@@ -17,16 +19,13 @@ class profile::base{
 		content=>epp("profile/motd.epp",{
 		    'message'=>$message
 		})
-
-
 	}
 
 	user{ 'sam':
 		ensure=>present,
 		managehome=>true,
 		shell=>'/bin/bash',
-		password=>$passwordHash
-	
+		password=>$passwordHash	
 	}
 
 	file{ '/run/sshd':
@@ -46,8 +45,7 @@ class profile::base{
 		PasswordAuthentication yes
 		X11Forwarding no
 		CONFIG
-		require=> Package['openssh-server']
-	
+		require=> Package['openssh-server']	
 	}
 
 	service{ $ssh_service:
@@ -56,9 +54,10 @@ class profile::base{
 		require=> [
 		 	Package['openssh-server'],
 			File['/run/sshd']
-		]
-	
+		]	
 	}
+
+	
 
 	
 
