@@ -104,7 +104,7 @@ class profile::base{
 
 
     if $firewall_package == 'ufw' {
-			$ports.allowed.each |$port|{
+			$ports_allowed.each |$port|{
 				exec {	"allow port -${port}":
 					command => "ufw allow ${port}/tcp",
 					unless => 'ufw status | grep -q "${port}/tcp"',
@@ -115,7 +115,7 @@ class profile::base{
 	  
 	}
 	elsif $firewall_package == 'firewalld'{
-		$ports.allowed.each |$port|{
+		$ports_allowed.each |$port|{
 				exec {	"allow port -${port}":
 					command => "firewall-cmd --permanent --add-port=${port}/tcp",
 					unless => 'firewall-cmd --permanent --query-port=${port}/tcp',
