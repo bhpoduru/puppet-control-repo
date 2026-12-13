@@ -57,7 +57,32 @@ class profile::base{
 		]	
 	}
 
+	package{ $ntp_package:
+		ensure=> installed
+	}
+
+	file{ $ntp_config:
+		ensure=>file,
+		owner=>'root',
+		group=>'root',
+		mode=>'0644',
+		content => @("CONFIG"),
+		# Managed by puppet
+		pool pool.ntp.org iburst
+		driftfile /var/lib/chrony/drift
+		makestep 1.0.3
+		rtcsync
+		|CONFIG 
+		require => Package[$ntp_package]	
+	}
+
+	service{ $ntp_service:
+		ensure=> running,
+		enable=> true,
+		require=> Package[$ntp_package],
+		subscribe=> File[$ntp_config]
 	
+	}
 
 	
 
