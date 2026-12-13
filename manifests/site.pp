@@ -9,7 +9,3 @@ node 'db01','db02'{
 node 'lb01','lb02'{
   include role::load_balancer
 }
-
-node default{
- 
-}
