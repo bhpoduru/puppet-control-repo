@@ -15,7 +15,7 @@ class profile::base{
 		ensure => installed
 	}
 
-	package{ 'iptables':
+	package{ 'procps-ng':
 		ensure => installed	
 	}
 	
@@ -55,14 +55,27 @@ class profile::base{
 		CONFIG
 		require=> Package['openssh-server']	
 	}
-
-	service{ $ssh_service:
-		ensure=>running,
-		enable=>true,
-		require=> [
-		 	Package['openssh-server'],
-			File['/run/sshd']
-		]	
+    if $ssh_service == 'sshd'{
+		service{ $ssh_service:
+				ensure=>running,
+				enable=>true,
+				start => '/usr/sbin/sshd',
+				hasstatus => false,
+				status => '/usr/bin/pgrep -f "/usr/sbin/sshd"'
+				require=> [
+				 	Package['openssh-server'],
+					File['/run/sshd']
+				]	
+			}
+	}else{
+		service{ $ssh_service:
+			ensure=>running,
+			enable=>true,
+			require=> [
+			 	Package['openssh-server'],
+				File['/run/sshd']
+			]	
+		}
 	}
 
 	package{ $ntp_package:
@@ -83,13 +96,26 @@ class profile::base{
 		|CONFIG 
 		require => Package[$ntp_package]	
 	}
-    if $ntp_service == 
+    if $ntp_service == 'chronyd'{
+	service{ $ntp_service:
+		ensure=> running,
+		enable=> true,
+		start => '/usr/sbin/chronyd -u chrony',
+		hasstatus => false,
+		status => '/usr/bin/pgrep -f "/usr/sbin/chronyd"',
+		require=> Package[$ntp_package],
+		subscribe=> File[$ntp_config]
+	
+	}
+	
+	}else{
 	service{ $ntp_service:
 		ensure=> running,
 		enable=> true,
 		require=> Package[$ntp_package],
 		subscribe=> File[$ntp_config]
 	
+	}
 	}
 
 	package{$firewall_package:
@@ -102,7 +128,7 @@ class profile::base{
 				enable=> true,
 				start => '/usr/sbin/firewalld --nofork --nopid',
 				hasstatus => false
-				status => '/usr/bin/pgrep -f "/usr/sbin/firewalld"'
+				status => '/usr/bin/pgrep -f "/usr/sbin/firewalld"',
 				require => Package[$firewall_package]	
 			}
 
