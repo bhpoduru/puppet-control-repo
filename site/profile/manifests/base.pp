@@ -3,9 +3,9 @@ class profile::base{
 	$message = lookup("profile::base::motd_message")
 	$passwordHash = lookup("profile::base::sam_pwd")
 	$ssh_service = lookup("profile::base::ssh_service",{'default_value'=>'sshd'})
-	$chrony_package = lookup("profile::base::chrony_package")
-	$chrony_service = lookup("profile::base::chrony_service")
-	$chrony_config = lookup("profile::base::chrony_config")	
+	$ntp_package = lookup("profile::base::ntp_package")
+	$ntp_service = lookup("profile::base::ntp_service")
+	$ntp_config = lookup("profile::base::ntp_config")	
 
 	package{'openssh-server':
 		ensure => installed
