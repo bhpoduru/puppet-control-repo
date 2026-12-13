@@ -3,3 +3,12 @@ profile::base::sam_pwd: "$6$6r371sGuWIdSkGLI$VWqUFGvW2b1..oXotl6ujLTAhhNBq2l68mc
 profile::base::ports_allowed:
   - 22
   - 8140
+profile::dbserver:ports_allowed:
+  - 5432
+profile::base::source: "172.18.0.0/16"
+profile::webserver::ports_allowed:
+  - 80
+  - 443
+profile::loadbalancer::ports_allowed:
+  - 80
+  - 443
