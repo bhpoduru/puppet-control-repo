@@ -8,6 +8,7 @@ class profile::base{
 	$ntp_config = lookup("profile::base::ntp_config")	
 	$firewall_package = lookup("profile::base::firewall_package")
 	$firewall_service = lookup("profile::base::firewall_service")
+	$ports_allowed = lookup("profile::base::ports_allowed")
 
 
 	package{'openssh-server':
@@ -101,6 +102,7 @@ class profile::base{
 		require => Package[$firewall_package]	
 	}
 
+    
 	
 	
 
