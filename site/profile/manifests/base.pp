@@ -108,7 +108,7 @@ class profile::base{
 				exec {	"allow port -${port}":
 					command => "/usr/sbin/ufw allow ${port}/tcp",
 					unless => '/usr/sbin/ufw status | grep -q "${port}/tcp"',
-					require => Package['ufw']
+					require => Service['ufw']
 					}
 			
 			}
@@ -119,7 +119,7 @@ class profile::base{
 				exec {	"allow port -${port}":
 					command => "/usr/bin/firewall-cmd --permanent --add-port=${port}/tcp",
 					unless => '/usr/bin/firewall-cmd --permanent --query-port=${port}/tcp',
-					require => Package['ufw']
+					require => Service['firewalld']
 					}
 			
 			}
