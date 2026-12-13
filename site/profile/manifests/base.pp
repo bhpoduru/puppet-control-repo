@@ -102,6 +102,29 @@ class profile::base{
 		require => Package[$firewall_package]	
 	}
 
+
+    if $firewall_package == 'ufw' {
+			$ports.allowed.each |$port|{
+				exec {	"allow port -${port}":
+					command => "ufw allow ${port}/tcp",
+					unless => 'ufw status | grep -q "${port}/tcp"',
+					require => Package['ufw']
+					}
+			
+			}
+	  
+	}
+	elsif $firewall_package == 'firewalld'{
+		$ports.allowed.each |$port|{
+				exec {	"allow port -${port}":
+					command => "firewall-cmd --permanent --add-port=${port}/tcp",
+					unless => 'firewall-cmd --permanent --query-port=${port}/tcp',
+					require => Package['ufw']
+					}
+			
+			}
+	
+	}
     
 	
 	
