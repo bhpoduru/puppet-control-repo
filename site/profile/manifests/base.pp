@@ -90,13 +90,13 @@ class profile::base{
 	firewall{ '100 allow SSH':
 		proto => 'tcp',
 		dport => 22,
-		action => 'accept'	
+		jump => 'accept'	
 	}
 
 	firewall{ '101 allow puppetserver':
 		proto => 'tcp',
 		dport => 8140,
-		action => 'accept'	
+		jump => 'accept'	
 	}
 
 	firewall{ '999 Deny other ports':
