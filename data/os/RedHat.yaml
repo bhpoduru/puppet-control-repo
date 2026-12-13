@@ -1,1 +1,4 @@
 profile::base::ssh_service: 'sshd'
+profile::base::ntp_package: 'chrony'
+profile::base::ntp_service: 'chronyd'
+profile::base::ntp_config: '/etc/chrony.conf'
