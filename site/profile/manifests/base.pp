@@ -56,6 +56,11 @@ class profile::base{
 		require=> Package['openssh-server']	
 	}
     if $ssh_service == 'sshd'{
+		exec { 'generate ssh host keys':
+			command =>  '/usr/bin/ssh-keygen -A',
+			creates => '/etc/ssh/ssh_host_rsa_key',
+			before=> Service['sshd']		
+		}
 		service{ $ssh_service:
 				ensure=>running,
 				enable=>true,
