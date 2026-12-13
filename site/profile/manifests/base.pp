@@ -86,6 +86,16 @@ class profile::base{
 	
 	}
 
+	package{ $firewall_package:
+		ensure=>installed
+	}
+
+	service{ $firewall_service:
+		ensure=>running,
+		enable=>true,
+		require=> Package[$firewall_package]
+	}
+
 	
 
 }
